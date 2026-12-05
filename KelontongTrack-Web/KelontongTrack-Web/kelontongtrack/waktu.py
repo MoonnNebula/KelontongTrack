@@ -29,3 +29,20 @@ def cap_waktu():
 def sudah_kedaluwarsa(tanggal):
     """True jika tanggal (string YYYY-MM-DD) lebih awal dari hari ini."""
     return bool(tanggal) and date.fromisoformat(tanggal) < hari_ini()
+
+
+NAMA_HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+NAMA_BULAN = [
+    "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli",
+    "Agustus", "September", "Oktober", "November", "Desember",
+]
+
+
+def tanggal_indonesia(tanggal=None):
+    """Contoh: 'Sabtu, 5 Desember 2026'."""
+    tanggal = tanggal or hari_ini()
+
+    return (
+        f"{NAMA_HARI[tanggal.weekday()]}, {tanggal.day} "
+        f"{NAMA_BULAN[tanggal.month - 1]} {tanggal.year}"
+    )

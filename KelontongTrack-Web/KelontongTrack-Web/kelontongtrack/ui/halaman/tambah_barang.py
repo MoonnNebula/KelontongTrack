@@ -16,6 +16,8 @@ def tampilkan():
     # Nomor formulir naik setelah berhasil menyimpan, sehingga isian kembali kosong.
     n = st.session_state.get("tambah_n", 0)
 
+    k.keterangan("Tanggal kedaluwarsa hanya dipakai jika stok awal lebih dari 0. Kosongkan jika tidak ada.")
+
     with st.form(f"form_tambah_{n}"):
         nama = st.text_input("Nama barang dan varian", key=f"tb_nama_{n}",
                              placeholder="Contoh: Indomie Goreng")
@@ -40,7 +42,6 @@ def tampilkan():
             tanggal = st.date_input(
                 "Tanggal kedaluwarsa (opsional)", value=None,
                 format="YYYY-MM-DD", key=f"tb_tanggal_{n}",
-                help="Dipakai hanya jika stok awal lebih dari 0. Kosongkan jika tidak ada.",
             )
 
         kirim = st.form_submit_button("Simpan barang", type="primary")

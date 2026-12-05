@@ -5,7 +5,7 @@ import html
 import streamlit as st
 
 from ..persediaan import filter_barang
-from ..waktu import sudah_kedaluwarsa
+from ..waktu import sudah_kedaluwarsa, tanggal_indonesia
 
 
 class Mentah(str):
@@ -24,7 +24,12 @@ def rupiah(angka):
 
 def judul_halaman(judul, keterangan=""):
     sub = f"<p>{html.escape(keterangan)}</p>" if keterangan else ""
-    html_aman(f'<div class="kt-judul"><h1>{html.escape(judul)}</h1>{sub}</div>')
+    html_aman(
+        '<div class="kt-judul">'
+        f"<div><h1>{html.escape(judul)}</h1>{sub}</div>"
+        f'<div class="kt-tanggal">{html.escape(tanggal_indonesia())}</div>'
+        "</div>"
+    )
 
 
 def subjudul(teks):
@@ -59,32 +64,73 @@ def tampilkan_pesan():
 
 # ---------- Kartu ----------
 
+IKON = {
+    "paket": (
+        '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73'
+        'l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/>'
+        '<line x1="12" y1="22.08" x2="12" y2="12"/>'
+    ),
+    "lapisan": (
+        '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/>'
+        '<polyline points="2 12 12 17 22 12"/>'
+    ),
+    "kisi": (
+        '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>'
+        '<rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>'
+    ),
+    "peringatan": (
+        '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>'
+        '<line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+    ),
+    "jam": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    "batal": (
+        '<circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/>'
+        '<line x1="9" y1="9" x2="15" y2="15"/>'
+    ),
+}
+
+
+def _ikon(nama):
+    return (
+        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
+        'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+        f"{IKON[nama]}</svg>"
+    )
+
+
 def kartu_ringkasan(ringkasan):
     r = ringkasan
+    # (label, angka, catatan, ikon, nada saat angka > 0)
     kartu = [
-        ("Jenis barang", r["total_barang"], "terdaftar", False),
-        ("Total seluruh stok", r["total_stok"], "unit di semua batch", False),
-        ("Batch aktif", r["total_batch"], "batch dengan stok", False),
+        ("Jenis barang", r["total_barang"], "terdaftar", "paket", None),
+        ("Total seluruh stok", r["total_stok"], "unit di semua batch", "lapisan", None),
+        ("Batch aktif", r["total_batch"], "batch dengan stok", "kisi", None),
         ("Stok minimum", r["jumlah_stok_rendah"], "barang perlu diisi ulang",
-         r["jumlah_stok_rendah"] > 0),
+         "peringatan", "waspada"),
         ("Batch kedaluwarsa", r["total_batch_kedaluwarsa"], "masih ada stok",
-         r["total_batch_kedaluwarsa"] > 0),
+         "jam", "bahaya"),
         ("Stok kedaluwarsa", r["total_stok_kedaluwarsa"], "unit harus dipisahkan",
-         r["total_stok_kedaluwarsa"] > 0),
+         "batal", "bahaya"),
     ]
 
     potongan = []
 
-    for label, angka, catatan, peringatan in kartu:
-        kelas = "kt-kartu kt-peringatan" if peringatan else "kt-kartu"
+    for label, angka, catatan, ikon, nada in kartu:
+        kelas = "kt-kartu"
+
+        if nada and angka > 0:
+            kelas += f" kt-nada-{nada}"
+
         angka_teks = f"{angka:,}".replace(",", ".")
 
         potongan.append(
             f'<div class="{kelas}">'
+            f'<div class="kt-ikon">{_ikon(ikon)}</div>'
+            "<div>"
             f'<div class="kt-label">{html.escape(label)}</div>'
             f'<div class="kt-angka">{angka_teks}</div>'
             f'<div class="kt-catatan">{html.escape(catatan)}</div>'
-            "</div>"
+            "</div></div>"
         )
 
     html_aman('<div class="kt-grid">' + "".join(potongan) + "</div>")

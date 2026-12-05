@@ -14,8 +14,9 @@ KelontongTrack-Web/
 ├── app.py                      # titik masuk: navigasi sidebar + tema
 ├── requirements.txt
 ├── .streamlit/
-│   ├── config.toml             # tema maroon-cream-putih
+│   ├── config.toml             # tema hijau-krem-emas
 │   └── secrets.toml.example    # contoh konfigurasi rahasia (Supabase, kata sandi)
+├── assets/                     # logo keranjang (logo.svg, logo.png)
 ├── data/
 │   ├── barang.json             # data dasar (kosong); aplikasi mulai dari nol
 │   └── riwayat.json

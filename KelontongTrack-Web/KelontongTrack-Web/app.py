@@ -3,14 +3,27 @@
 Jalankan:  streamlit run app.py
 """
 
+import html
+import os
+
 import streamlit as st
 
-st.set_page_config(
-    page_title="KelontongTrack",
-    page_icon="🛒",
-    layout="wide",
-    initial_sidebar_state="auto",
-)
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "logo.png")
+
+try:
+    st.set_page_config(
+        page_title="KelontongTrack",
+        page_icon=LOGO if os.path.exists(LOGO) else "🛒",
+        layout="wide",
+        initial_sidebar_state="auto",
+    )
+except Exception:  # jika ikon gagal dimuat, pakai emoji
+    st.set_page_config(
+        page_title="KelontongTrack",
+        page_icon="🛒",
+        layout="wide",
+        initial_sidebar_state="auto",
+    )
 
 from kelontongtrack.ui.akses import periksa_akses  # noqa: E402
 from kelontongtrack.ui.halaman import (  # noqa: E402
@@ -60,12 +73,17 @@ halaman = [
 navigasi = st.navigation(halaman)
 
 repo = ambil_repo()
-st.sidebar.caption(f"Penyimpanan: {repo.nama_penyimpanan}")
 
-if not repo.permanen:
-    st.sidebar.caption(
-        "Mode lokal: data bisa hilang saat aplikasi di-deploy ulang. "
-        "Hubungkan Supabase agar data permanen."
-    )
+titik = "kt-titik-ok" if repo.permanen else "kt-titik-waspada"
+catatan = (
+    ""
+    if repo.permanen
+    else "<small>Data lokal bisa kembali kosong saat aplikasi di-deploy ulang.</small>"
+)
+st.sidebar.markdown(
+    f'<div class="kt-status"><span class="kt-titik {titik}"></span>'
+    f"{html.escape(repo.nama_penyimpanan)}{catatan}</div>",
+    unsafe_allow_html=True,
+)
 
 navigasi.run()

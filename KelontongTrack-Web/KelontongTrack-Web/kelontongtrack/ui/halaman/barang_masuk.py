@@ -20,13 +20,14 @@ def tampilkan():
 
     n = st.session_state.get("masuk_n", 0)
 
+    k.keterangan("Kosongkan tanggal kedaluwarsa jika barang tidak memiliki tanggal kedaluwarsa.")
+
     with st.form(f"form_masuk_{n}"):
         jumlah = st.number_input("Jumlah barang masuk", value=1, step=1,
                                  key=f"ms_jumlah_{n}")
         tanggal = st.date_input(
             "Tanggal kedaluwarsa (opsional)", value=None,
             format="YYYY-MM-DD", key=f"ms_tanggal_{n}",
-            help="Kosongkan jika barang tidak memiliki tanggal kedaluwarsa.",
         )
         kirim = st.form_submit_button("Catat barang masuk", type="primary")
 
