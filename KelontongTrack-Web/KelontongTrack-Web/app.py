@@ -15,14 +15,14 @@ try:
         page_title="KelontongTrack",
         page_icon=LOGO if os.path.exists(LOGO) else "🛒",
         layout="wide",
-        initial_sidebar_state="auto",
+        initial_sidebar_state="expanded",
     )
 except Exception:  # jika ikon gagal dimuat, pakai emoji
     st.set_page_config(
         page_title="KelontongTrack",
         page_icon="🛒",
         layout="wide",
-        initial_sidebar_state="auto",
+        initial_sidebar_state="expanded",
     )
 
 from kelontongtrack.ui.akses import periksa_akses  # noqa: E402
