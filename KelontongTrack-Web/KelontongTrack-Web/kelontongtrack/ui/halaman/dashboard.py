@@ -38,14 +38,25 @@ def _hero(salam, kalimat):
     )
 
 
+def _tautan(halaman, label, ikon):
+    # 'width' ada di Streamlit versi baru; versi lama tidak mengenalnya.
+    # Lebar penuh juga dipaksa lewat CSS, jadi cadangan tanpa opsi tetap rapi.
+    for opsi in ({"width": "stretch"}, {}):
+        try:
+            st.page_link(halaman, label=label, icon=ikon, **opsi)
+            return
+        except TypeError:
+            continue
+
+
 def _pintasan():
     k.subjudul("Pintasan")
-    kolom = st.columns(len(PINTASAN))
+    kolom = st.columns(len(PINTASAN), gap="small")
 
     for kol, (kunci, label, ikon) in zip(kolom, PINTASAN):
         if kunci in k.HALAMAN:
             with kol:
-                st.page_link(k.HALAMAN[kunci], label=label, icon=ikon)
+                _tautan(k.HALAMAN[kunci], label, ikon)
 
 
 def _panduan_awal():
