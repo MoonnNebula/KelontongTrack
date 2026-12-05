@@ -131,6 +131,25 @@ section[data-testid="stSidebar"] * { color: #E3EEE6; }
 .kt-legenda .kt-l-perhatian::before { border-color: #E8CF94; box-shadow: inset 3px 0 0 var(--waspada); background: #FFFBF0; }
 .kt-legenda .kt-l-kosong::before { background: transparent; border-style: dashed; }
 
+/* ---------- Dashboard: sapaan, pintasan, grafik ---------- */
+.kt-hero { background: linear-gradient(120deg, var(--hijau-tua) 0%, var(--hijau) 100%); color: #FFFFFF; border-radius: 16px; padding: 1.3rem 1.5rem; margin-bottom: 0.4rem; box-shadow: var(--bayangan); border-left: 5px solid var(--emas); }
+.kt-hero-salam { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.kt-hero-teks { margin-top: 0.25rem; font-size: 0.95rem; opacity: 0.92; line-height: 1.5; }
+[data-testid="stPageLink"] a { background: var(--putih); border: 1px solid var(--garis); border-radius: 12px; padding: 0.75rem 1rem; box-shadow: var(--bayangan); font-weight: 600; color: var(--hijau-tua); }
+[data-testid="stPageLink"] a:hover { border-color: var(--hijau); background: var(--hijau-muda); }
+[data-testid="stPageLink"] a p { color: var(--hijau-tua); font-weight: 600; }
+.kt-panel { background: var(--putih); border: 1px solid var(--garis); border-radius: 12px; padding: 1rem 1.1rem; box-shadow: var(--bayangan); margin: 0.4rem 0 1.2rem; }
+.kt-bar-baris { margin-bottom: 0.85rem; }
+.kt-bar-baris:last-child { margin-bottom: 0; }
+.kt-bar-label { display: flex; justify-content: space-between; gap: 0.6rem; font-size: 0.82rem; color: var(--teks); margin-bottom: 0.3rem; }
+.kt-bar-label span:last-child { color: var(--redup); font-variant-numeric: tabular-nums; }
+.kt-bar { height: 0.55rem; background: var(--krem-2); border-radius: 999px; overflow: hidden; }
+.kt-bar-isi { height: 100%; background: var(--hijau); border-radius: 999px; }
+.kt-langkah { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; margin: 0.4rem 0 1.2rem; }
+.kt-langkah-item { display: flex; gap: 0.8rem; align-items: flex-start; background: var(--putih); border: 1px solid var(--garis); border-radius: 12px; padding: 1rem 1.1rem; box-shadow: var(--bayangan); font-size: 0.88rem; }
+.kt-langkah-item span { color: var(--redup); font-size: 0.82rem; }
+.kt-nomor { flex: 0 0 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--emas); color: var(--hijau-tua); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+
 @media (max-width: 640px) {
   header[data-testid="stHeader"] { background: var(--krem); }
   .block-container { padding: 4.6rem 0.8rem 2.5rem; }

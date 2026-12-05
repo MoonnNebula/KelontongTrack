@@ -5,7 +5,24 @@ import html
 import streamlit as st
 
 from ..persediaan import filter_barang
-from ..waktu import sudah_kedaluwarsa, tanggal_indonesia
+from ..waktu import sekarang, sudah_kedaluwarsa, tanggal_indonesia
+
+
+# Diisi oleh app.py agar halaman mana pun bisa membuat pintasan ke halaman lain.
+HALAMAN = {}
+
+
+def salam():
+    jam = sekarang().hour
+
+    if jam < 11:
+        return "Selamat pagi"
+    if jam < 15:
+        return "Selamat siang"
+    if jam < 18:
+        return "Selamat sore"
+
+    return "Selamat malam"
 
 
 class Mentah(str):
@@ -240,3 +257,35 @@ def pilih_barang(data, kunci):
 
 def tanggal_ke_teks(tanggal):
     return tanggal.isoformat() if tanggal else None
+
+
+def bar_kategori(daftar):
+    """daftar: [(kategori, total_stok, jumlah_jenis)] -> grafik batang horizontal."""
+    if not daftar:
+        return
+
+    maks = max(total for _, total, _ in daftar) or 1
+    baris = []
+
+    for nama, total, jenis in daftar:
+        lebar = round(total / maks * 100)
+        baris.append(
+            '<div class="kt-bar-baris">'
+            f'<div class="kt-bar-label"><span>{html.escape(nama)}</span>'
+            f'<span>{total} unit &middot; {jenis} jenis</span></div>'
+            f'<div class="kt-bar"><div class="kt-bar-isi" style="width:{lebar}%"></div></div>'
+            "</div>"
+        )
+
+    html_aman('<div class="kt-panel">' + "".join(baris) + "</div>")
+
+
+def sisa_hari_lencana(sisa):
+    if sisa < 0:
+        return lencana(f"Lewat {-sisa} hari", "bahaya")
+    if sisa == 0:
+        return lencana("Hari ini", "bahaya")
+    if sisa <= 30:
+        return lencana(f"{sisa} hari lagi", "waspada")
+
+    return lencana(f"{sisa} hari lagi", "aman")
