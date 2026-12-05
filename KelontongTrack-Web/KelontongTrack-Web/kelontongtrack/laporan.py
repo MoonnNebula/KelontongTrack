@@ -1,6 +1,9 @@
 """Laporan persediaan (angka sama dengan versi CLI)."""
 
-from .waktu import sudah_kedaluwarsa
+from datetime import date
+
+from .pengurutan import urutkan_batch_fefo
+from .waktu import hari_ini, sudah_kedaluwarsa
 
 
 def hitung_ringkasan(data):
@@ -46,3 +49,45 @@ def hitung_ringkasan(data):
         "stok_rendah": stok_rendah,
         "batch_kedaluwarsa": batch_kedaluwarsa,
     }
+
+
+def batch_terdekat_kedaluwarsa(data, batas=5):
+    """Batch bertanggal dengan stok > 0 yang paling cepat kedaluwarsa (urutan FEFO).
+
+    Pengurutan memakai Insertion Sort yang sama dengan menu Urutkan batch.
+    """
+    semua = []
+
+    for barang in data:
+        for batch in barang["batch"]:
+            if batch["jumlah"] > 0 and batch.get("kedaluwarsa"):
+                semua.append({
+                    "id": batch["id"],
+                    "jumlah": batch["jumlah"],
+                    "kedaluwarsa": batch["kedaluwarsa"],
+                    "nama": barang["nama"],
+                    "kode": barang["kode"],
+                })
+
+    hari = hari_ini()
+    hasil = []
+
+    for batch in urutkan_batch_fefo(semua)[:batas]:
+        batch["sisa_hari"] = (date.fromisoformat(batch["kedaluwarsa"]) - hari).days
+        hasil.append(batch)
+
+    return hasil
+
+
+def stok_per_kategori(data):
+    """[(kategori, total_stok, jumlah_jenis)], dari stok terbanyak."""
+    kelompok = {}
+
+    for barang in data:
+        total, jenis = kelompok.get(barang["kategori"], (0, 0))
+        kelompok[barang["kategori"]] = (total + barang["stok"], jenis + 1)
+
+    return sorted(
+        [(nama, total, jenis) for nama, (total, jenis) in kelompok.items()],
+        key=lambda x: (-x[1], x[0]),
+    )
