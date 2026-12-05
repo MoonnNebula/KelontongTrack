@@ -39,6 +39,7 @@ from kelontongtrack.ui.halaman import (  # noqa: E402
     tambah_barang,
     urutan_fefo,
 )
+from kelontongtrack.ui import komponen  # noqa: E402
 from kelontongtrack.ui.konteks import ambil_repo  # noqa: E402
 from kelontongtrack.ui.tema import terapkan_tema  # noqa: E402
 
@@ -69,6 +70,8 @@ halaman = [
     st.Page(stok_opname.tampilkan, title="Stok opname", icon=":material/fact_check:",
             url_path="stok-opname"),
 ]
+
+komponen.HALAMAN.update({h.url_path: h for h in halaman})
 
 navigasi = st.navigation(halaman)
 
