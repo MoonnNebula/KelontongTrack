@@ -1,0 +1,15 @@
+[
+    {"kode": "MKN001", "nama": "Mie Contoh", "kategori": "Makanan", "harga": 3000,
+     "stok": 21, "lokasi": "A1",
+     "batch": [{"id": "B001", "jumlah": 20, "kedaluwarsa": "2027-06-15"},
+               {"id": "B002", "jumlah": 1, "kedaluwarsa": "2026-12-12"}]},
+    {"kode": "MKN002", "nama": "Biskuit Contoh", "kategori": "Makanan", "harga": 5000,
+     "stok": 11, "lokasi": "Rak A1",
+     "batch": [{"id": "B001", "jumlah": 11, "kedaluwarsa": "2027-06-15"}]},
+    {"kode": "MNU001", "nama": "Susu Contoh", "kategori": "Minuman", "harga": 6000,
+     "stok": 4, "lokasi": "Rak B2",
+     "batch": [{"id": "B001", "jumlah": 4, "kedaluwarsa": "2027-08-20"}]},
+    {"kode": "SNK001", "nama": "Keripik Contoh", "kategori": "Snack", "harga": 9000,
+     "stok": 10, "lokasi": "C1",
+     "batch": [{"id": "B001", "jumlah": 10, "kedaluwarsa": null}]}
+]
